@@ -121,12 +121,15 @@ func New(domain, userAgent string) (*Client, error) {
 }
 
 // nextDesktopSegmentFor derives flatex-next's banking-app path segment from
-// the profile's domain. Confirmed live only for domain "flatex.at", which
-// lands on segment "next-desktop.at" — i.e. "flatex" swapped for
-// "next-desktop", keeping the country suffix. Whether flatex-next on
-// flatex.de follows the same pattern ("next-desktop.de") is an assumption,
-// not yet confirmed live.
+// the profile's domain. Confirmed live for "flatex.at", which lands on
+// segment "next-desktop.at" ("flatex" swapped for "next-desktop", keeping
+// the country suffix), and for "flatex.de", whose postbox lives under
+// /next-desktop/overviewFormAction.do — no country suffix, consistent with
+// flatex.de's classic paths (/login/, /banking-flatex/).
 func nextDesktopSegmentFor(domain string) string {
+	if domain == "flatex.de" {
+		return "next-desktop"
+	}
 	return strings.Replace(domain, "flatex", "next-desktop", 1)
 }
 
